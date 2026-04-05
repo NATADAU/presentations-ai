@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Презентации + ИИ — Даутова Наталья</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --terracotta: #C0503C;
+    --terracotta-dark: #9B3E2D;
+    --terracotta-light: #D4705E;
+    --cream: #F5F0E8;
+    --sage: #7A9E7E;
+    --sage-dark: #5C7D60;
+    --sand: #E8DFD0;
+    --text-dark: #2A1F1A;
+    --text-mid: #5A4A42;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--terracotta);
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 80px 60px 80px 80px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -80px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 60px; right: 120px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(155,62,45,0.5);
+  }
+
+  .hero-accent {
+    position: absolute;
+    top: 40%; right: 80px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.2);
+    z-index: 1;
+  }
+
+  .hero-left {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.9);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 30px;
+    margin-bottom: 32px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6vw, 80px);
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 24px;
+    font-weight: 900;
+  }
+
+  .hero h1 span {
+    color: rgba(255,255,255,0.55);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 48px;
+    max-width: 440px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .hero-author {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .hero-author strong {
+    display: block;
+    color: var(--white);
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .hero-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.25);
+  }
+
+  .hero-location {
+    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+  }
+
+  .hero-right {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .hero-modules {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .hero-module {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    padding: 18px 24px;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 320px;
+    transition: transform 0.3s, background 0.3s;
+    animation: slideIn 0.6s ease both;
+  }
+
+  .hero-module:nth-child(1) { animation-delay: 0.1s; }
+  .hero-module:nth-child(2) { animation-delay: 0.2s; }
+  .hero-module:nth-child(3) { animation-delay: 0.3s; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .hero-module:hover {
+    transform: translateX(-6px);
+    background: rgba(255,255,255,0.18);
+  }
+
+  .module-num {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .module-text {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .module-text small {
+    display: block;
+    opacity: 0.6;
+    font-weight: 300;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  /* NAV strip */
+  .nav-strip {
+    background: var(--white);
+    border-bottom: 1px solid var(--sand);
+    padding: 0 80px;
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+
+  .nav-links {
+    display: flex;
+    flex: 1;
+  }
+
+  .nav-links a {
+    padding: 18px 24px;
+    color: var(--text-mid);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .nav-links a:hover {
+    color: var(--terracotta);
+    border-bottom-color: var(--terracotta);
+  }
+
+  .burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 14px 0 14px 20px;
+    margin-left: auto;
+  }
+
+  .burger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text-dark);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--sand);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    flex-direction: column;
+    padding: 8px 0;
+  }
+
+  .mobile-menu.open {
+    display: flex;
+  }
+
+  .mobile-menu a {
+    padding: 14px 24px;
+    color: var(--text-mid);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .mobile-menu a:hover {
+    color: var(--terracotta);
+    border-left-color: var(--terracotta);
+    background: var(--cream);
+  }
+
+  /* SECTION common */
+  section { padding: 90px 80px; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 14px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    color: var(--text-dark);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  .section-intro {
+    font-size: 17px;
+    color: var(--text-mid);
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 60px;
+  }
+
+  /* PROGRAMME */
+  .programme { background: var(--white); }
+
+  .prog-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    border: 1px solid var(--sand);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .prog-item {
+    padding: 32px 24px;
+    border-right: 1px solid var(--sand);
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .prog-item:last-child { border-right: none; }
+  .prog-item:hover { background: var(--cream); }
+
+  .prog-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--sand);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .prog-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .prog-desc {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  .prog-duration {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--terracotta);
+    letter-spacing: 0.5px;
+  }
+
+  /* CONTENT BLOCKS */
+  .content-section { background: var(--cream); }
+
+  .blocks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .block-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 36px;
+    border: 1px solid var(--sand);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .block-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+  }
+
+  .block-card.wide {
+    grid-column: span 2;
+  }
+
+  .block-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .block-icon {
+    width: 48px; height: 48px;
+    background: var(--terracotta);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .block-icon.sage { background: var(--sage); }
+  .block-icon.sand { background: var(--sand); }
+
+  .block-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .block-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .block-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  .block-list li::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  .block-list li.sage::before { background: var(--sage); }
+
+  .warning-box {
+    background: #FFF8F0;
+    border-left: 4px solid #E8A550;
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  .task-box {
+    background: #F0F7F2;
+    border-left: 4px solid var(--sage);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  /* AI TOOLS */
+  .ai-section { background: var(--text-dark); }
+  .ai-section h2 { color: var(--white); }
+  .ai-section .section-label { color: var(--terracotta-light); }
+  .ai-section .section-intro { color: rgba(255,255,255,0.6); }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .tool-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 28px 24px;
+    transition: background 0.3s;
+  }
+
+  .tool-card:hover { background: rgba(255,255,255,0.09); }
+
+  .tool-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .tool-pros, .tool-cons {
+    list-style: none;
+    margin-bottom: 12px;
+  }
+
+  .tool-pros li, .tool-cons li {
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 4px 0;
+    padding-left: 18px;
+    position: relative;
+    font-weight: 300;
+  }
+
+  .tool-pros li { color: #A8D5AC; }
+  .tool-pros li::before { content: '+'; position: absolute; left: 0; color: #7ABB80; font-weight: 700; }
+
+  .tool-cons li { color: #E8A09A; }
+  .tool-cons li::before { content: '−'; position: absolute; left: 0; color: #D4706A; font-weight: 700; }
+
+  .tool-verdict {
+    margin-top: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+  }
+
+  .ai-note {
+    background: rgba(192,80,60,0.2);
+    border: 1px solid rgba(192,80,60,0.3);
+    border-radius: 12px;
+    padding: 24px 28px;
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+  }
+
+  /* WORKFLOW */
+  .workflow-section { background: var(--sand); }
+
+  .flow-steps {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .flow-step {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 28px 24px;
+    text-align: center;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .flow-step-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+
+  .flow-step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  .flow-step-desc {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  .flow-arrow {
+    font-size: 28px;
+    color: var(--terracotta);
+    opacity: 0.5;
+  }
+
+  .golden-rule {
+    background: var(--terracotta);
+    border-radius: 14px;
+    padding: 28px 32px;
+    color: var(--white);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  .golden-rule strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+
+  /* TAKEAWAYS */
+  .takeaway-section { background: var(--white); }
+
+  .takeaway-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .takeaway-card {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .takeaway-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--sand);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .takeaway-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .takeaway-desc {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* TEMPLATES */
+  .templates-section {
+    background: var(--white);
+    padding: 90px 80px;
+  }
+
+  .templates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .video-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 32px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--terracotta-dark);
+    padding: 60px 80px;
+    color: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  footer .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  footer p { font-size: 14px; font-weight: 300; }
+
+  .footer-phrase {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: rgba(255,255,255,0.5);
+    max-width: 460px;
+    text-align: right;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; padding: 80px 40px; }
+    .hero-right { display: none; }
+    section { padding: 60px 40px; }
+    .templates-section { padding: 60px 40px; }
+    .prog-grid { grid-template-columns: 1fr 1fr; }
+    .tools-grid { grid-template-columns: 1fr 1fr; }
+    .templates-grid { grid-template-columns: 1fr; }
+    .blocks-grid { grid-template-columns: 1fr; }
+    .block-card.wide { grid-column: span 1; }
+    .video-list { grid-template-columns: 1fr; }
+    .flow-steps { grid-template-columns: 1fr; }
+    .flow-arrow { transform: rotate(90deg); justify-self: center; }
+    .takeaway-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 24px; }
+    .footer-phrase { text-align: left; }
+    .nav-strip { padding: 0 40px; }
+    .nav-links { display: none; }
+    .burger { display: flex; }
+  }
+
+  @media (max-width: 640px) {
+    section { padding: 40px 20px; }
+    .templates-section { padding: 40px 20px; }
+    .hero { padding: 50px 20px 40px; min-height: auto; }
+    .hero h1 { font-size: 42px; }
+    .hero-sub { font-size: 15px; margin-bottom: 32px; }
+    .hero-tag { font-size: 11px; margin-bottom: 20px; }
+    .hero-meta { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .hero-divider { display: none; }
+    .nav-strip { padding: 0 20px; }
+    .nav-links { display: none; }
+    .burger { display: flex; }
+    footer { padding: 36px 20px; }
+    .footer-phrase { font-size: 15px; }
+    h2 { font-size: 28px; }
+    .section-intro { font-size: 15px; margin-bottom: 32px; }
+    .prog-grid { grid-template-columns: 1fr; }
+    .tools-grid { grid-template-columns: 1fr; }
+    .templates-grid { grid-template-columns: 1fr; }
+    .video-list { grid-template-columns: 1fr; }
+    .block-card { padding: 24px 20px; }
+    .takeaway-card { padding: 24px 20px; }
+    .takeaway-num { font-size: 52px; }
+    .flow-step { padding: 20px; }
+    .golden-rule { padding: 20px; font-size: 15px; }
+    .golden-rule strong { font-size: 18px; }
+    .prog-number { font-size: 38px; }
+    .prog-item { padding: 20px 16px; }
+    .ai-note { padding: 18px 20px; font-size: 14px; }
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-left">
+    <div class="hero-tag">Учебное пособие · Москва 2026</div>
+    <h1>Презентации<br><span>+</span> ИИ</h1>
+    <p class="hero-sub">Практическое обучение: PowerPoint изнутри, красивые шаблоны и ИИ-инструменты — всё за один день</p>
+    <div class="hero-meta">
+      <div class="hero-author">
+        <strong>Даутова Наталья</strong>
+        Москва, 2026
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-location">PowerPoint · Шаблоны · ИИ</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-modules">
+      <div class="hero-module">
+        <div class="module-num">1</div>
+        <div class="module-text">PowerPoint<small>Мастер, направляющие, нумерация</small></div>
+      </div>
+      <div class="hero-module">
+        <div class="module-num">2</div>
+        <div class="module-text">Шаблоны<small>Slidesgo, SlidesCarnival</small></div>
+      </div>
+      <div class="hero-module">
+        <div class="module-num">3</div>
+        <div class="module-text">ИИ-инструменты<small>Claude, NotebookLM, Manus</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-accent"></div>
+</section>
+
+<!-- NAV -->
+<nav class="nav-strip">
+  <div class="nav-links">
+    <a href="#programme">Программа</a>
+    <a href="#powerpoint">PowerPoint</a>
+    <a href="#templates">Шаблоны</a>
+    <a href="#ai-tools">ИИ-инструменты</a>
+    <a href="#workflow">Связка инструментов</a>
+    <a href="#takeaways">Итоги</a>
+  </div>
+  <button class="burger" onclick="toggleMenu()" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#programme" onclick="toggleMenu()">Программа</a>
+    <a href="#powerpoint" onclick="toggleMenu()">PowerPoint</a>
+    <a href="#templates" onclick="toggleMenu()">Шаблоны</a>
+    <a href="#ai-tools" onclick="toggleMenu()">ИИ-инструменты</a>
+    <a href="#workflow" onclick="toggleMenu()">Связка инструментов</a>
+    <a href="#takeaways" onclick="toggleMenu()">Итоги</a>
+  </div>
+</nav>
+
+<!-- PROGRAMME -->
+<section class="programme" id="programme">
+  <div class="section-label">Что вас ждёт</div>
+  <h2>О чём будем говорить</h2>
+  <p class="section-intro">Пять тем — от базовых инструментов PowerPoint до связки ИИ-сервисов.</p>
+
+  <div class="prog-grid fade-in">
+    <div class="prog-item">
+      <div class="prog-number">1</div>
+      <div class="prog-title">PowerPoint</div>
+      <div class="prog-desc">Инструменты и фишки, о которых мало кто знает</div>
+      <span class="prog-duration">PowerPoint</span>
+    </div>
+    <div class="prog-item">
+      <div class="prog-number">2</div>
+      <div class="prog-title">Slidesgo</div>
+      <div class="prog-desc">Красивые шаблоны для образования — бесплатно</div>
+      <span class="prog-duration">Шаблоны</span>
+    </div>
+    <div class="prog-item">
+      <div class="prog-number">3</div>
+      <div class="prog-title">ИИ для структуры</div>
+      <div class="prog-desc">Промт-техники и волшебная фраза для лучшего результата</div>
+      <span class="prog-duration">ИИ</span>
+    </div>
+    <div class="prog-item">
+      <div class="prog-number">4</div>
+      <div class="prog-title">ИИ делает презентацию</div>
+      <div class="prog-desc">Честный разбор четырёх инструментов — плюсы и минусы</div>
+      <span class="prog-duration">ИИ</span>
+    </div>
+    <div class="prog-item">
+      <div class="prog-number">5</div>
+      <div class="prog-title">Докрутка между ИИ</div>
+      <div class="prog-desc">Как Claude и NotebookLM работают вместе лучше всего</div>
+      <span class="prog-duration">ИИ</span>
+    </div>
+  </div>
+</section>
+
+<!-- POWERPOINT -->
+<section class="content-section" id="powerpoint">
+  <div class="section-label">Блок 1</div>
+  <h2>PowerPoint — изнутри</h2>
+  <p class="section-intro">Инструменты, о которых не рассказывают на курсах — но они меняют всё.</p>
+
+  <div class="blocks-grid">
+    <div class="block-card fade-in">
+      <div class="block-header">
+        <div class="block-icon">🏛</div>
+        <div class="block-title">Мастер слайдов</div>
+      </div>
+      <ul class="block-list">
+        <li>Настроил один раз — работает везде</li>
+        <li>Шрифт, цвет, фон, логотип для всей презентации сразу</li>
+        <li>Меняешь в мастере — меняется на всех слайдах</li>
+        <li>Больше не надо редактировать каждый слайд вручную</li>
+      </ul>
+      <div class="warning-box">
+        ⚠️ Мастер работает только с placeholder-блоками, не с текстом набранным руками. У большинства коллег всё набрано руками — это нужно учитывать.
+      </div>
+      <div class="task-box">
+        🎯 Открыть любую презентацию → войти в мастер → поменять шрифт заголовка → закрыть → проверить результат
+      </div>
+    </div>
+
+    <div class="block-card fade-in">
+      <div class="block-header">
+        <div class="block-icon sage">📐</div>
+        <div class="block-title">Направляющие</div>
+      </div>
+      <ul class="block-list">
+        <li class="sage">Обозначить границы слайда — отступы со всех сторон</li>
+        <li class="sage">Держать все объекты в одной зоне на всех слайдах</li>
+        <li class="sage">Найти центр — для симметричных композиций</li>
+        <li class="sage">Визуальный порядок без «прикидки на глаз»</li>
+      </ul>
+      <div class="warning-box">
+        ⚠️ Направляющие не печатаются и не видны аудитории — это только ваш инструмент.
+      </div>
+      <div class="task-box">
+        🎯 Поставить 4 направляющие по границам → разместить объекты → убедиться, что всё держится в зоне
+      </div>
+    </div>
+
+    <div class="block-card fade-in">
+      <div class="block-header">
+        <div class="block-icon sand">🔢</div>
+        <div class="block-title">Нумерация</div>
+      </div>
+      <ul class="block-list">
+        <li>Вставка → Номер слайда → «Применить ко всем»</li>
+        <li>«Не показывать на титульном слайде» — очень полезная опция</li>
+        <li>Если номер не появился — блок удалён из мастера</li>
+        <li>Зайти в мастер → нарисовать текстовый блок → вставить номер</li>
+      </ul>
+      <div class="warning-box">
+        ⚠️ Номер включается через Вставку, а где он стоит и как выглядит — настраивается в мастере.
+      </div>
+    </div>
+
+    <div class="block-card fade-in">
+      <div class="block-header">
+        <div class="block-icon">📋</div>
+        <div class="block-title">Копирование слайдов</div>
+      </div>
+      <ul class="block-list">
+        <li>Вставка → Повторное использование слайдов</li>
+        <li>Выбираешь файл — видишь все слайды из него</li>
+        <li>Кликаешь на нужный — вставляется аккуратно, без съехавшего форматирования</li>
+        <li>После вставки: правая кнопка → Макет → выбрать нужный</li>
+      </ul>
+      <div class="warning-box">
+        ⚠️ Большинство коллег годами мучаются с ручным копированием — а есть способ лучше.
+      </div>
+    </div>
+
+    <div class="block-card wide fade-in">
+      <div class="block-header">
+        <div class="block-icon">🎬</div>
+        <div class="block-title">🎁 Бонус: Видео в презентации</div>
+      </div>
+      <ul class="block-list video-list">
+        <li>Формат MP4 — самый надёжный для PowerPoint</li>
+        <li>Вставка → Видео → Видео на этом компьютере</li>
+        <li>В окне вставки выбрать «Вставить» — не «Связать»!</li>
+        <li>«Связать» = на другом компьютере будет чёрный экран</li>
+        <li>Презентацию с видео всегда носить как .pptx</li>
+        <li>Файл → Сведения → «Оптимизировать совместимость»</li>
+      </ul>
+      <div class="warning-box">
+        ⚠️ Сохранишь как PDF — видео исчезнет. Останется чёрный прямоугольник.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATES -->
+<section id="templates" class="templates-section">
+  <div class="section-label">Блок 2</div>
+  <h2>Шаблоны: от бесплатно до премиум</h2>
+  <p class="section-intro">Никто не должен делать шаблон с нуля — это как изобретать колесо каждый раз.</p>
+
+  <div class="templates-grid fade-in">
+    <div class="block-card" style="border-top: 4px solid var(--sage);">
+      <div class="block-title" style="font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 8px;">SlidesCarnival</div>
+      <div style="font-size: 13px; color: var(--text-mid); margin-bottom: 20px; font-weight: 300;">slidescarnival.com</div>
+      <ul class="block-list">
+        <li class="sage">Полностью бесплатно</li>
+        <li class="sage">Без регистрации и атрибуции</li>
+        <li class="sage">Скачал — и сразу в PowerPoint</li>
+        <li>Дизайн простой, но аккуратный</li>
+      </ul>
+      <div style="margin-top: 20px; font-size: 12px; font-weight: 700; color: var(--sage); text-transform: uppercase; letter-spacing: 1px;">Когда: нужно быстро и без лишних движений</div>
+    </div>
+
+    <div class="block-card" style="border-top: 4px solid var(--terracotta);">
+      <div class="block-title" style="font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 8px;">Slidesgo</div>
+      <div style="font-size: 13px; color: var(--text-mid); margin-bottom: 20px; font-weight: 300;">slidesgo.com</div>
+      <ul class="block-list">
+        <li>Нужна регистрация — бесплатно</li>
+        <li>3 шаблона в месяц бесплатно</li>
+        <li>Красивые дизайны для образования</li>
+        <li>Оставить слайд с атрибуцией</li>
+      </ul>
+      <div style="margin-top: 20px; font-size: 12px; font-weight: 700; color: var(--terracotta); text-transform: uppercase; letter-spacing: 1px;">Когда: хочется красиво и есть время</div>
+    </div>
+
+    <div class="block-card" style="border-top: 4px solid #8B7355;">
+      <div class="block-title" style="font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 8px;">Envato Elements</div>
+      <div style="font-size: 13px; color: var(--text-mid); margin-bottom: 20px; font-weight: 300;">elements.envato.com</div>
+      <ul class="block-list">
+        <li>~$16 в месяц — безлимитный доступ</li>
+        <li>Тысячи профессиональных шаблонов</li>
+        <li>Анимации, иконки, иллюстрации</li>
+        <li>Максимум качества</li>
+      </ul>
+      <div style="margin-top: 20px; font-size: 12px; font-weight: 700; color: #8B7355; text-transform: uppercase; letter-spacing: 1px;">Когда: делаете презентации часто</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 24px; background: var(--cream); border-radius: 12px; padding: 24px 28px; font-size: 15px; color: var(--text-mid); line-height: 1.6;" class="fade-in">
+    💡 <strong>Для большинства педагогов хватит SlidesCarnival + Slidesgo</strong> — бесплатно и красиво. После скачивания зайдите в Вид → Образец слайдов — теперь вы знаете как читать чужой шаблон изнутри!
+  </div>
+</section>
+
+<!-- AI TOOLS -->
+<section class="ai-section" id="ai-tools">
+  <div class="section-label">Блок 3</div>
+  <h2>Какой ИИ делает презентации — говорим честно</h2>
+  <p class="section-intro">У каждого инструмента есть минусы — не будем делать вид что всё идеально.</p>
+
+  <div class="tools-grid fade-in">
+    <div class="tool-card">
+      <div class="tool-name">Claude</div>
+      <ul class="tool-pros">
+        <li>Хорошо понимает структуру и логику</li>
+        <li>Удобно вносить правки в диалоге</li>
+        <li>Результат: полноценный .pptx — всё редактируется</li>
+      </ul>
+      <ul class="tool-cons">
+        <li>Нужно дорабатывать дизайн руками</li>
+      </ul>
+      <div class="tool-verdict">Смысл и структура</div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-name">NotebookLM</div>
+      <ul class="tool-pros">
+        <li>Очень красивые слайды, хороший визуал</li>
+      </ul>
+      <ul class="tool-cons">
+        <li>Каждый слайд — JPG-картинка</li>
+        <li>Текст нельзя выделить, шрифт не поменять</li>
+        <li>Делает грамматические ошибки</li>
+      </ul>
+      <div class="tool-verdict">Для вдохновения, не для финала</div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-name">Manus</div>
+      <ul class="tool-pros">
+        <li>Результат полноценный .pptx</li>
+        <li>Строго и аккуратно</li>
+      </ul>
+      <ul class="tool-cons">
+        <li>Мудрёный интерфейс</li>
+        <li>Бесплатный тариф ограничен</li>
+      </ul>
+      <div class="tool-verdict">Следите за балансом</div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-name">Gemini Canvas</div>
+      <ul class="tool-pros">
+        <li>Быстро</li>
+      </ul>
+      <ul class="tool-cons">
+        <li>Результат только в PDF — не редактируется</li>
+        <li>Не финальный продукт</li>
+      </ul>
+      <div class="tool-verdict">Для быстрой демонстрации идеи</div>
+    </div>
+  </div>
+
+  <div class="ai-note fade-in">
+    ⚠️ Ни один инструмент не даёт идеальный результат с первого раза — всегда нужна доработка руками в PowerPoint. <strong style="color: white;">Лучшая стратегия — комбинировать инструменты.</strong>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section class="workflow-section" id="workflow">
+  <div class="section-label">Блок 4</div>
+  <h2>Лучший результат — когда ИИ работают вместе</h2>
+  <p class="section-intro">Живой кейс: загрузила в Claude все материалы — брендбук, концепцию, сканы. Вместе придумали план и создали презентацию.</p>
+
+  <div class="flow-steps fade-in">
+    <div class="flow-step">
+      <div class="flow-step-icon">🧠</div>
+      <div class="flow-step-title">Claude</div>
+      <div class="flow-step-desc">Смысл, структура, логика. Попросите описать готовую презентацию — это станет промтом для следующего шага</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="flow-step-icon">🎨</div>
+      <div class="flow-step-title">NotebookLM</div>
+      <div class="flow-step-desc">Красота, визуал, иллюстрации. Загружаете описание + брендбук + шаблон со Slidesgo</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="flow-step-icon">✏️</div>
+      <div class="flow-step-title">PowerPoint</div>
+      <div class="flow-step-desc">Финальная шлифовка. Правите текст, вставляете свои фото, выравниваете</div>
+    </div>
+  </div>
+
+  <div class="golden-rule fade-in">
+    <strong>🏅 Золотое правило</strong>
+    Финальная шлифовка — всегда руками в PowerPoint
+  </div>
+</section>
+
+<!-- TAKEAWAYS -->
+<section class="takeaway-section" id="takeaways">
+  <div class="section-label">На этой неделе</div>
+  <h2>Что попробуете сразу</h2>
+  <p class="section-intro">Три конкретных действия — чтобы знания не остались только в голове.</p>
+
+  <div class="takeaway-grid fade-in">
+    <div class="takeaway-card">
+      <div class="takeaway-num">1</div>
+      <div class="takeaway-title">Зайти в мастер слайдов своей презентации</div>
+      <div class="takeaway-desc">Посмотреть как она устроена изнутри. Может, вы увидите там что-то неожиданное — или обнаружите, что там вообще ничего нет.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">2</div>
+      <div class="takeaway-title">Найти шаблон на Slidesgo или SlidesCarnival</div>
+      <div class="takeaway-desc">По своей теме. Открыть мастер скачанного шаблона — теперь вы знаете как читать чужой шаблон изнутри.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">3</div>
+      <div class="takeaway-title">Попробовать один ИИ-инструмент</div>
+      <div class="takeaway-desc">Создать структуру своей следующей презентации. Использовать волшебную фразу: «Перед тем как начать — задай мне все вопросы».</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 48px; text-align: center; padding: 48px; background: var(--cream); border-radius: 20px;" class="fade-in">
+    <div style="font-family: 'Playfair Display', serif; font-size: 36px; color: var(--terracotta); margin-bottom: 12px; font-weight: 900;">ИИ делает черновик</div>
+    <div style="font-size: 20px; color: var(--text-mid); font-weight: 300;">— последнее слово остаётся за вами</div>
+    <div style="margin-top: 16px; font-size: 15px; color: var(--text-mid); font-weight: 400;">Педагогическую логику и финальный смысл задаёте вы, не ИИ</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="logo-text">Презентации + ИИ</div>
+    <p>Даутова Наталья · Москва, 2026</p>
+    <p style="margin-top: 4px;">PowerPoint · Шаблоны · ИИ-инструменты</p>
+  </div>
+  <div class="footer-phrase">"Последнее слово в вашей презентации всегда должно оставаться за вами — не за ИИ."</div>
+</footer>
+
+<script>
+  // Burger menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Close menu on outside click
+  document.addEventListener('click', function(e) {
+    const nav = document.querySelector('.nav-strip');
+    if (!nav.contains(e.target)) {
+      document.getElementById('mobileMenu').classList.remove('open');
+    }
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
